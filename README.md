@@ -1,3 +1,4 @@
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/alexiajauregui22/secure-container-pipeline/badge)](https://scorecard.dev/viewer/?uri=github.com/alexiajauregui22/secure-container-pipeline)
 # Secure Container Pipeline
 
 Flask app containerized with security best practices and deployed through a gated CI/CD pipeline in GitHub Actions.
