@@ -40,3 +40,18 @@ merge to main → push to GHCR by digest → signed build provenance
 47 HIGH vulnerabilities in OS packages have no fix available yet (status `affected`).
 They are low risk in this context: the app runs as non-root, exposes only HTTP and
 doesn't use the affected components (mount, systemd-homed). They are reviewed weekly.
+
+## Pipeline security (securing the CI/CD itself)
+| Control | Purpose |
+|---|---|
+| All actions pinned by commit SHA | Immune to tag rewriting (lesson from the March 2026 Trivy supply-chain attack) |
+| zizmor workflow audits (blocking via ruleset) | Detects unpinned actions, template injection and credential leaks |
+| No `${{ }}` inside `run:` | Expressions passed as environment variables to prevent code injection |
+| `persist-credentials: false` | Git token not left on the runner disk |
+| `permissions: {}` by default | Each job declares only the permissions it needs |
+| Dependabot 7-day cooldown | New releases wait 7 days before adoption |
+| Base image pinned by digest | Reproducible builds, updated through Dependabot PRs |
+| Required checks from GitHub Actions only | Status checks cannot be spoofed by other integrations |
+| OpenSSF Scorecard | Continuous measurement of supply-chain practices |
+
+**Results:** zizmor 14 → 0 findings. Scorecard 5.3 → 6.0+ (remaining gaps: code review and contributor diversity, which require a team).
