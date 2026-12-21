@@ -54,4 +54,5 @@ doesn't use the affected components (mount, systemd-homed). They are reviewed we
 | Required checks from GitHub Actions only | Status checks cannot be spoofed by other integrations |
 | OpenSSF Scorecard | Continuous measurement of supply-chain practices |
 
-**Results:** zizmor 14 → 0 findings. Scorecard 5.3 → 6.0+ (remaining gaps: code review and contributor diversity, which require a team).
+**Results:** zizmor 14 → 0 findings. Scorecard 5.3 → 6.0+ (code review and contributor diversity, which require a team)
+
